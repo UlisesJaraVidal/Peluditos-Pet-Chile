@@ -124,3 +124,142 @@ Videos/Entrega-3/README.md
 - Revisar seguridad y renovar credenciales expuestas.
 - Incorporar los videos finales.
 - Preparar el merge a main y la entrega.
+
+## Entrega 4 - Examen Final
+
+### Objetivo
+
+Consolidar una solucion integrada, estable y
+portable para la gestion de leads y oportunidades
+comerciales de Peluditos Pet Chile.
+
+La entrega final prioriza el funcionamiento de
+los componentes existentes, la persistencia,
+la seguridad y la instalacion reproducible.
+
+### Tecnologias utilizadas
+
+- Flowable OSS REST 7.2.0.
+- PostgreSQL 16 Bookworm.
+- Docker y Docker Compose.
+- Java y Spring Boot.
+- Maven.
+- Jersey JAX-RS.
+- JdbcTemplate.
+- HTML, CSS y JavaScript.
+- Git y GitHub.
+
+### Arquitectura
+
+La solucion esta compuesta por:
+
+- Interfaz propia para el usuario.
+- Motor de procesos Flowable OSS.
+- External Worker.
+- Backend de servicios web JAX-RS.
+- Base de datos PostgreSQL para Flowable.
+- Base de datos PostgreSQL para Peluditos.
+
+Consultar el diagrama actualizado:
+
+[Arquitectura de la entrega final](Arquitectura/Arquitectura-EntregaFinal.md)
+
+### Estructura del repositorio
+
+| Directorio | Contenido |
+|---|---|
+| Actas | Registro de reuniones y acuerdos |
+| Arquitectura | Diagramas y documentacion tecnica |
+| BPMN | Modelos editables e imagenes |
+| Backend-Webservices | Servicios web y base de datos del negocio |
+| External-Worker | Automatizacion de tareas externas |
+| Frontend | Interfaz propia de la aplicacion |
+| Videos | Videos y evidencias de las entregas |
+
+### Configuracion externa y seguridad
+
+La configuracion contempla variables de entorno
+para adaptar la solucion a diferentes equipos
+y entornos de ejecucion.
+
+Los parametros incluyen:
+
+- URLs de los servicios.
+- Puertos de los componentes.
+- Conexiones a PostgreSQL.
+- Credenciales de acceso.
+- Origenes permitidos mediante CORS.
+
+Consultar:
+
+- [.env.example](.env.example)
+- [docker-compose.yml](docker-compose.yml)
+- [.gitignore](.gitignore)
+- [Configuracion segura](Backend-Webservices/CONFIGURACION_SEGURA.md)
+
+Las credenciales reales deben configurarse
+localmente y no publicarse en GitHub.
+
+### Persistencia
+
+La infraestructura utiliza dos bases de datos
+PostgreSQL independientes:
+
+- flowable: informacion del motor BPMN.
+- peluditos_db: informacion del negocio.
+
+Docker Compose contempla volumenes persistentes
+para conservar la informacion.
+
+La recuperacion de datos despues de reiniciar
+los componentes debe verificarse en las pruebas
+finales.
+
+### Instalacion y puesta en marcha
+
+El despliegue contempla Docker Compose para
+Flowable OSS y las bases de datos.
+
+El Backend, External Worker y Frontend se
+ejecutan como componentes independientes.
+
+Orden general de inicio:
+
+1. Configurar las variables de entorno.
+2. Iniciar Docker.
+3. Levantar las bases de datos y Flowable OSS.
+4. Iniciar el Backend JAX-RS.
+5. Desplegar los modelos BPMN si corresponde.
+6. Iniciar el External Worker.
+7. Configurar e iniciar el Frontend.
+8. Verificar el funcionamiento integrado.
+
+### Videos obligatorios
+
+La entrega final contempla tres videos:
+
+1. Videotutorial de uso para la emprendedora.
+2. Video tecnico para el docente.
+3. Videotutorial de instalacion y despliegue.
+
+Los enlaces se incorporaran en Videos/Entrega-4.
+
+### Limitaciones conocidas
+
+En la Evaluacion 3 se documento el funcionamiento
+integrado del proceso de Leads.
+
+El proceso de Oportunidades incluye tareas
+automaticas simuladas cuya integracion definitiva
+debe verificarse.
+
+Las pruebas finales permitiran determinar el
+alcance funcional definitivo de la solucion.
+
+### Equipo de trabajo
+
+- Bastian Fernandez Garrido.
+- Ulises Jara Vidal.
+
+Asignatura: Integracion de Plataformas.
+Institucion: Iplacex.

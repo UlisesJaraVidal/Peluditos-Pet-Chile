@@ -11,7 +11,7 @@ services:
       POSTGRES_PASSWORD: "${FLOWABLE_DB_PASSWORD:?FLOWABLE_DB_PASSWORD_requerida}"
 
     ports:
-  - "${FLOWABLE_DB_PORT:-5432}:5432"
+      - "${FLOWABLE_DB_PORT:-5432}:5432"
 
     volumes:
       - postgres_data:/var/lib/postgresql/data
@@ -71,8 +71,8 @@ services:
       FLOWABLE_REST_APP_CORS_ALLOWEDMETHODS: "GET,POST,PUT,DELETE,OPTIONS"
       FLOWABLE_REST_APP_CORS_ALLOWCREDENTIALS: "true"
 
-  ports:
-  - "${FLOWABLE_REST_PORT:-8080}:8080"
+    ports:
+      - "${FLOWABLE_REST_PORT:-8080}:8080"
 
     depends_on:
       postgres:

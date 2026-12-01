@@ -18,7 +18,11 @@ partes complementarias.
 
 ### 2. Video tecnico para el docente
 
-Pendiente de incorporar.
+- Presentacion tecnica de Bastian Fernandez Garrido:
+  https://www.youtube.com/watch?v=oL9bnNjzZkU
+
+- Presentacion tecnica de Ulises Jara Vidal:
+  Pendiente de incorporar.
 
 ### 3. Videotutorial para la emprendedora
 

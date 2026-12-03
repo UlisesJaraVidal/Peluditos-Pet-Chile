@@ -307,3 +307,39 @@ en dos modelos BPMN independientes:
 Las evidencias de estas pruebas se encuentran en
 Videos/Entrega-4/Evidencias, archivos 10 al 16.
 
+
+## Actualizacion final del Frontend - 03/12/2026
+
+Se incorporaron las siguientes mejoras:
+
+- Generacion de campanas desde la interfaz.
+- Inicio de seguimientos individuales por cliente.
+- Visualizacion de tareas independientes.
+- Registro de decisiones con compra y sin compra.
+- Opcion de cancelar sin modificar el proceso.
+- Integracion de los nuevos modelos BPMN con Flowable.
+
+### Evidencias adicionales
+
+- 17: Seguimiento individual desde Frontend.
+- 18: Decision de compra individual.
+- 19: Generacion de campanas desde Frontend.
+
+Estas mejoras permiten iniciar manualmente ambos
+procesos de oportunidades desde la interfaz.
+
+El envio de notificaciones permanece manual.
+La persistencia comercial de compras, la vinculacion
+con clientes existentes y el filtrado efectivo de
+fechas proximas permanecen como limitaciones.
+
+### Estado de los entregables audiovisuales
+
+Se incluyen el videotutorial de instalacion y la
+presentacion tecnica individual de Bastian Fernandez.
+
+La presentacion tecnica de Ulises Jara y el
+videotutorial para la emprendedora se encuentran
+pendientes al momento del cierre.
+
+

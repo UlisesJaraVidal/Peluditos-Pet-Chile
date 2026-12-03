@@ -100,3 +100,68 @@ para la entrega final.
 El funcionamiento definitivo y la recuperación de
 datos después de reiniciar los componentes deberán
 validarse mediante las pruebas finales de integración.
+
+
+## Actualizacion de arquitectura - Examen Final
+
+En respuesta a la retroalimentacion docente de la
+Entrega 3, el proceso de oportunidades comerciales
+fue separado en dos modelos BPMN independientes.
+
+### Arquitectura del proceso de difusion
+
+```mermaid
+flowchart TD
+    A[Flowable OSS] --> B[BPMN Difusion masiva]
+    B --> C[OportunidadesWorker]
+    C -->|HTTP GET| D[Backend JAX-RS]
+    D --> E[(PostgreSQL Peluditos)]
+    E -->|Registros| D
+    D --> C
+    C -->|Completar tarea| B
+    B --> F[Preparar campana]
+    F --> G[Envio manual de notificaciones]
+    G --> H[Fin de difusion]
+```
+
+### Arquitectura del seguimiento individual
+
+```mermaid
+flowchart TD
+    A[Cliente interesado] --> B[Inicio mediante API Flowable]
+    B --> C[Instancia individual]
+    C --> D[Gestionar atencion]
+    D --> E[Registrar resultado]
+    E --> F{Compro?}
+    F -->|Si| G[Registrar nueva compra]
+    F -->|No| H[Fin sin compra]
+    G --> I[Fin con compra]
+```
+
+### Componentes incorporados
+
+| Componente | Responsabilidad |
+|---|---|
+| BPMN Difusion | Gestion independiente de campanas |
+| BPMN Seguimiento | Atencion individual por cliente |
+| OportunidadesWorker | Consulta automatica al Backend |
+| FechasEspecialesController | Recuperacion de fechas desde PostgreSQL |
+
+### Validacion tecnica
+
+- Dos modelos BPMN independientes desplegados.
+- Dos instancias de seguimiento con resultados distintos.
+- Finalizacion independiente de cada cliente.
+- Consulta automatica de siete registros desde PostgreSQL.
+- Avance automatico del BPMN hacia la preparacion de campana.
+
+### Alcance y limitaciones
+
+La consulta automatica al Backend fue comprobada.
+El envio de notificaciones permanece como tarea humana.
+La transferencia de registros al contexto BPMN y la
+persistencia comercial de las compras quedan pendientes.
+El inicio del seguimiento individual fue probado mediante
+la API REST de Flowable.
+
+

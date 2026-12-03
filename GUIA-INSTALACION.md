@@ -398,4 +398,95 @@ elimina los volumenes de las bases de datos.
 
 Asignatura: Integracion de Plataformas.
 Institucion: Iplacex.
-Entrega Final - Noviembre 2026.
+Entrega Final - Diciembre 2026.
+
+
+## Actualizacion final - Procesos de oportunidades comerciales
+
+De acuerdo con la retroalimentacion docente de la
+Entrega 3, se incorporaron dos procesos independientes.
+
+### Archivos BPMN adicionales
+
+- BPMN/TO-BE_Oportunidades_Difusion.bpmn
+- BPMN/TO-BE_Oportunidades_Seguimiento.bpmn
+
+Cada modelo cuenta con su correspondiente imagen PNG.
+
+### Despliegue en Flowable
+
+Utilizando Postman, realizar una solicitud POST a:
+
+http://localhost:8080/flowable-rest/service/repository/deployments
+
+Configurar Basic Auth con las credenciales definidas
+en el archivo .env.
+
+En Body, seleccionar form-data y agregar una clave
+file de tipo File.
+
+Desplegar individualmente cada archivo BPMN.
+
+La respuesta esperada es HTTP 201 Created.
+
+### Identificadores de los procesos
+
+- to_be_leads
+- to_be_oportunidades_difusion
+- to_be_oportunidades_seguimiento
+
+### External Worker de oportunidades
+
+El nuevo componente OportunidadesWorker.java se
+ejecuta junto con LeadWorker.java dentro del mismo
+servicio External Worker, en el puerto 8081.
+
+No requiere iniciar una aplicacion adicional.
+
+Topic utilizado:
+
+consultarFechasProximasTopic
+
+Servicio Backend utilizado:
+
+GET /api/clientes/fechas-proximas
+
+La configuracion del Worker incorpora:
+
+flowable.external.worker.lock-duration=10m
+
+### Pruebas de funcionamiento
+
+Se comprobó:
+
+- Despliegue de los procesos independientes.
+- Inicio de dos seguimientos mediante API REST.
+- Finalizacion independiente de cada seguimiento.
+- Ejecucion de las alternativas con y sin compra.
+- Consulta automatica de siete registros del Backend.
+- Avance automatico hacia la preparacion de campana.
+
+### Evidencias
+
+Las pruebas se encuentran documentadas en:
+
+Videos/Entrega-4/Evidencias/
+
+Archivos 10 al 16.
+
+### Limitaciones conocidas
+
+- El servicio de fechas especiales aun no filtra
+  exclusivamente las fechas proximas.
+- El envio de notificaciones es manual.
+- La transferencia de registros al contexto BPMN
+  permanece pendiente.
+- El registro comercial de compras fue simulado.
+- El seguimiento individual fue iniciado mediante
+  la API REST, sin integracion completa con la interfaz.
+- La ejecucion automatica del temporizador de 24 horas
+  no fue comprobada durante las pruebas.
+
+El modelo anterior TO-BE_Oportunidades.bpmn se conserva
+como referencia historica y no debe desplegarse como
+parte de la solucion final.

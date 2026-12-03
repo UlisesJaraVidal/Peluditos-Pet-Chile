@@ -45,4 +45,46 @@ en la carpeta Evidencias.
 - Ulises Jara Vidal.
 
 Integracion de Plataformas - Iplacex.
-Noviembre 2026.
+Diciembre 2026.
+
+
+## Evidencias adicionales - Correccion de oportunidades
+
+En respuesta a la retroalimentacion del profesor,
+se incorporaron siete evidencias adicionales:
+
+| Evidencia | Descripcion |
+|---|---|
+| 10 | Despliegue de los procesos BPMN independientes |
+| 11 | Creacion de dos seguimientos individuales |
+| 12 | Finalizacion independiente de cada cliente |
+| 13 | Validacion de las rutas con y sin compra |
+| 14 | Finalizacion de los tres flujos de prueba |
+| 15 | Consulta automatica exitosa del External Worker |
+| 16 | Avance automatico del BPMN de difusion |
+
+[Evidencias tecnicas completas](./Evidencias/)
+
+### Actualizacion posterior a las grabaciones
+
+Los videos de instalacion y la presentacion tecnica
+individual fueron grabados antes de incorporar las
+ultimas correcciones solicitadas por el profesor.
+
+Las modificaciones posteriores se encuentran
+documentadas en los archivos BPMN, la arquitectura
+actualizada, la guia de instalacion y las evidencias
+10 al 16.
+
+Se comprobo la separacion de los procesos y la
+consulta automatica al Backend y PostgreSQL.
+
+El envio de notificaciones permanece manual y el
+registro comercial de compras fue simulado.
+
+### Documentacion actualizada
+
+- [Guia de instalacion](../../GUIA-INSTALACION.md)
+- [Arquitectura final](../../Arquitectura/Arquitectura-EntregaFinal.md)
+- [README principal](../../README.md)
+- [Modelos BPMN](../../BPMN/)

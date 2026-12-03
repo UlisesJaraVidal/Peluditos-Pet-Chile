@@ -263,3 +263,47 @@ alcance funcional definitivo de la solucion.
 
 Asignatura: Integracion de Plataformas.
 Institucion: Iplacex.
+
+
+## Correcciones de la Entrega Final - Retroalimentacion docente
+
+En respuesta a la retroalimentacion de la Entrega 3,
+se separo el proceso de oportunidades comerciales
+en dos modelos BPMN independientes:
+
+### Difusion masiva
+
+- Consulta automatica de fechas especiales.
+- Integracion mediante OportunidadesWorker.java.
+- Comunicacion HTTP GET con el Backend JAX-RS.
+- Recuperacion de registros desde PostgreSQL.
+- Preparacion y envio manual de la campana.
+
+### Seguimiento individual
+
+- Instancia independiente por cliente interesado.
+- Gestion de la atencion individual.
+- Registro del resultado comercial.
+- Validacion de las rutas con compra y sin compra.
+- Trazabilidad independiente mediante Flowable.
+
+### Resultados comprobados
+
+- Despliegue exitoso de ambos modelos BPMN.
+- Creacion de dos instancias independientes.
+- Finalizacion independiente de los seguimientos.
+- Validacion de ambas decisiones de compra.
+- Consulta automatica de siete registros.
+- Avance automatico hacia la preparacion de campana.
+
+### Limitaciones pendientes
+
+- Filtrado efectivo de fechas proximas.
+- Transferencia de los registros al contexto BPMN.
+- Automatizacion real del envio de notificaciones.
+- Persistencia de compras en la base de datos comercial.
+- Integracion del seguimiento individual con la interfaz.
+
+Las evidencias de estas pruebas se encuentran en
+Videos/Entrega-4/Evidencias, archivos 10 al 16.
+

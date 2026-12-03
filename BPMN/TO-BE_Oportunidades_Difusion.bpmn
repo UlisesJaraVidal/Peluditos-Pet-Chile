@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions
+    xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+    xmlns:flowable="http://flowable.org/bpmn"
+    xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+    xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC"
+    xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI"
+    targetNamespace="http://peluditos.cl/bpmn">
+
+    <process id="to_be_oportunidades_difusion"
+             name="TO-BE Oportunidades - Difusion masiva"
+             isExecutable="true">
+
+        <startEvent id="inicioDifusion"
+                    name="Escanear fechas especiales">
+            <timerEventDefinition>
+                <timeCycle>R/PT24H</timeCycle>
+            </timerEventDefinition>
+        </startEvent>
+
+        <serviceTask flowable:type="external" flowable:topic="consultarFechasProximasTopic" id="buscarClientes"
+                  name="Consultar clientes con fechas proximas"/>
+
+        <userTask id="prepararCampana"
+                  name="Revisar lista y preparar campana"/>
+
+        <userTask id="enviarNotificaciones"
+                  name="Enviar notificaciones masivas"/>
+
+        <endEvent id="finDifusion"
+                  name="Difusion finalizada"/>
+
+        <sequenceFlow id="flujo1"
+                      sourceRef="inicioDifusion"
+                      targetRef="buscarClientes"/>
+
+        <sequenceFlow id="flujo2"
+                      sourceRef="buscarClientes"
+                      targetRef="prepararCampana"/>
+
+        <sequenceFlow id="flujo3"
+                      sourceRef="prepararCampana"
+                      targetRef="enviarNotificaciones"/>
+
+        <sequenceFlow id="flujo4"
+                      sourceRef="enviarNotificaciones"
+                      targetRef="finDifusion"/>
+
+    </process>
+
+    <bpmndi:BPMNDiagram id="diagramaDifusion">
+        <bpmndi:BPMNPlane id="planoDifusion"
+                          bpmnElement="to_be_oportunidades_difusion">
+
+            <bpmndi:BPMNShape id="formaInicio"
+                              bpmnElement="inicioDifusion">
+                <omgdc:Bounds x="80" y="122" width="36" height="36"/>
+            </bpmndi:BPMNShape>
+
+            <bpmndi:BPMNShape id="formaBuscar"
+                              bpmnElement="buscarClientes">
+                <omgdc:Bounds x="180" y="100" width="150" height="80"/>
+            </bpmndi:BPMNShape>
+
+            <bpmndi:BPMNShape id="formaPreparar"
+                              bpmnElement="prepararCampana">
+                <omgdc:Bounds x="390" y="100" width="150" height="80"/>
+            </bpmndi:BPMNShape>
+
+            <bpmndi:BPMNShape id="formaEnviar"
+                              bpmnElement="enviarNotificaciones">
+                <omgdc:Bounds x="600" y="100" width="150" height="80"/>
+            </bpmndi:BPMNShape>
+
+            <bpmndi:BPMNShape id="formaFin"
+                              bpmnElement="finDifusion">
+                <omgdc:Bounds x="820" y="122" width="36" height="36"/>
+            </bpmndi:BPMNShape>
+
+            <bpmndi:BPMNEdge id="arista1" bpmnElement="flujo1">
+                <omgdi:waypoint x="116" y="140"/>
+                <omgdi:waypoint x="180" y="140"/>
+            </bpmndi:BPMNEdge>
+
+            <bpmndi:BPMNEdge id="arista2" bpmnElement="flujo2">
+                <omgdi:waypoint x="330" y="140"/>
+                <omgdi:waypoint x="390" y="140"/>
+            </bpmndi:BPMNEdge>
+
+            <bpmndi:BPMNEdge id="arista3" bpmnElement="flujo3">
+                <omgdi:waypoint x="540" y="140"/>
+                <omgdi:waypoint x="600" y="140"/>
+            </bpmndi:BPMNEdge>
+
+            <bpmndi:BPMNEdge id="arista4" bpmnElement="flujo4">
+                <omgdi:waypoint x="750" y="140"/>
+                <omgdi:waypoint x="820" y="140"/>
+            </bpmndi:BPMNEdge>
+
+        </bpmndi:BPMNPlane>
+    </bpmndi:BPMNDiagram>
+
+</definitions>

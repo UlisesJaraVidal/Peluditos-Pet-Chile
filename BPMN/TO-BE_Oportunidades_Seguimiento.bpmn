@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions
+    xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:flowable="http://flowable.org/bpmn"
+    xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+    xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC"
+    xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI"
+    targetNamespace="http://peluditos.cl/bpmn">
+
+    <process id="to_be_oportunidades_seguimiento"
+             name="TO-BE Oportunidades - Seguimiento individual"
+             isExecutable="true">
+
+        <startEvent id="inicioSeguimiento"
+                    name="Cliente interesado"/>
+
+        <userTask id="atenderCliente"
+                  name="Gestionar atencion del cliente"/>
+
+        <userTask id="registrarResultado"
+                  name="Registrar resultado individual"/>
+
+        <exclusiveGateway id="decisionCompra"
+                          name="Compro?"/>
+
+        <userTask id="registrarCompra"
+                  name="Registrar nueva compra"/>
+
+        <endEvent id="finConCompra"
+                  name="Seguimiento con compra"/>
+
+        <endEvent id="finSinCompra"
+                  name="Seguimiento sin compra"/>
+
+        <sequenceFlow id="flujo1"
+                      sourceRef="inicioSeguimiento"
+                      targetRef="atenderCliente"/>
+
+        <sequenceFlow id="flujo2"
+                      sourceRef="atenderCliente"
+                      targetRef="registrarResultado"/>
+
+        <sequenceFlow id="flujo3"
+                      sourceRef="registrarResultado"
+                      targetRef="decisionCompra"/>
+
+        <sequenceFlow id="flujoSi"
+                      name="Si"
+                      sourceRef="decisionCompra"
+                      targetRef="registrarCompra">
+            <conditionExpression xsi:type="tFormalExpression">
+                <![CDATA[${compro == true}]]>
+            </conditionExpression>
+        </sequenceFlow>
+
+        <sequenceFlow id="flujoNo"
+                      name="No"
+                      sourceRef="decisionCompra"
+                      targetRef="finSinCompra">
+            <conditionExpression xsi:type="tFormalExpression">
+                <![CDATA[${compro == false}]]>
+            </conditionExpression>
+        </sequenceFlow>
+
+        <sequenceFlow id="flujoFinal"
+                      sourceRef="registrarCompra"
+                      targetRef="finConCompra"/>
+
+    </process>
+
+    <bpmndi:BPMNDiagram id="diagramaSeguimiento">
+        <bpmndi:BPMNPlane id="planoSeguimiento"
+                          bpmnElement="to_be_oportunidades_seguimiento">
+
+            <bpmndi:BPMNShape id="formaInicio"
+                              bpmnElement="inicioSeguimiento">
+                <omgdc:Bounds x="80" y="122" width="36" height="36"/>
+            </bpmndi:BPMNShape>
+
+            <bpmndi:BPMNShape id="formaAtencion"
+                              bpmnElement="atenderCliente">
+                <omgdc:Bounds x="180" y="100" width="150" height="80"/>
+            </bpmndi:BPMNShape>
+
+            <bpmndi:BPMNShape id="formaResultado"
+                              bpmnElement="registrarResultado">
+                <omgdc:Bounds x="390" y="100" width="150" height="80"/>
+            </bpmndi:BPMNShape>
+
+            <bpmndi:BPMNShape id="formaDecision"
+                              bpmnElement="decisionCompra"
+                              isMarkerVisible="true">
+                <omgdc:Bounds x="600" y="115" width="50" height="50"/>
+            </bpmndi:BPMNShape>
+
+            <bpmndi:BPMNShape id="formaCompra"
+                              bpmnElement="registrarCompra">
+                <omgdc:Bounds x="720" y="100" width="150" height="80"/>
+            </bpmndi:BPMNShape>
+
+            <bpmndi:BPMNShape id="formaFinCompra"
+                              bpmnElement="finConCompra">
+                <omgdc:Bounds x="950" y="122" width="36" height="36"/>
+            </bpmndi:BPMNShape>
+
+            <bpmndi:BPMNShape id="formaFinSinCompra"
+                              bpmnElement="finSinCompra">
+                <omgdc:Bounds x="607" y="260" width="36" height="36"/>
+            </bpmndi:BPMNShape>
+
+            <bpmndi:BPMNEdge id="arista1" bpmnElement="flujo1">
+                <omgdi:waypoint x="116" y="140"/>
+                <omgdi:waypoint x="180" y="140"/>
+            </bpmndi:BPMNEdge>
+
+            <bpmndi:BPMNEdge id="arista2" bpmnElement="flujo2">
+                <omgdi:waypoint x="330" y="140"/>
+                <omgdi:waypoint x="390" y="140"/>
+            </bpmndi:BPMNEdge>
+
+            <bpmndi:BPMNEdge id="arista3" bpmnElement="flujo3">
+                <omgdi:waypoint x="540" y="140"/>
+                <omgdi:waypoint x="600" y="140"/>
+            </bpmndi:BPMNEdge>
+
+            <bpmndi:BPMNEdge id="aristaSi" bpmnElement="flujoSi">
+                <omgdi:waypoint x="650" y="140"/>
+                <omgdi:waypoint x="720" y="140"/>
+            </bpmndi:BPMNEdge>
+
+            <bpmndi:BPMNEdge id="aristaNo" bpmnElement="flujoNo">
+                <omgdi:waypoint x="625" y="165"/>
+                <omgdi:waypoint x="625" y="260"/>
+            </bpmndi:BPMNEdge>
+
+            <bpmndi:BPMNEdge id="aristaFinal" bpmnElement="flujoFinal">
+                <omgdi:waypoint x="870" y="140"/>
+                <omgdi:waypoint x="950" y="140"/>
+            </bpmndi:BPMNEdge>
+
+        </bpmndi:BPMNPlane>
+    </bpmndi:BPMNDiagram>
+
+</definitions>
